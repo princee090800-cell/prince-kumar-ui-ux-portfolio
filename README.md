@@ -1,4 +1,4 @@
-# Prince Kumar — UI/UX Portfolio
+# Prince Kumar · Apps, Designed Beautifully
 
 UI/UX design portfolio for Prince Kumar, showcasing three app designs:
 
