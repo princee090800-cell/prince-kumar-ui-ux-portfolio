@@ -45,16 +45,22 @@
       h1, h2, h3, p, ul, figure { margin: 0; }
       ul { padding: 0; list-style: none; }
       a { color: inherit; }
+      html, body { overflow-x: clip; }
+      img, svg, video, iframe { max-width: 100%; }
       ::selection { background: var(--gold); color: #fff; }
       .serif { font-family: "Cormorant Garamond", "Didot", Georgia, serif; }
 
       .wrap { max-width: 1220px; margin: 0 auto; padding: 0 32px; }
       @media (max-width: 560px) { .wrap { padding: 0 20px; } }
+      @media (max-width: 340px) { .wrap { padding: 0 16px; } }
+      @media (min-width: 1920px) { .wrap { max-width: 1500px; padding: 0 48px; } }
+      @media (min-width: 2560px) { .wrap { max-width: 1680px; } }
 
       .label {
         font-size: 0.7rem; font-weight: 800;
         letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-deep);
       }
+      @media (max-width: 560px) { .label { letter-spacing: 0.24em; } }
       .gold-rule { display: flex; align-items: center; gap: 14px; }
       .gold-rule::before, .gold-rule::after {
         content: ""; height: 1px; flex: 1;
@@ -92,12 +98,31 @@
         display: block; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.22em;
         text-transform: uppercase; color: var(--gold-deep); padding-left: 0.22em; margin-top: 4px; line-height: 1.5;
       }
-      @media (max-width: 640px) {
+      @media (max-width: 720px) {
+        .head-in {
+          grid-template-columns: 1fr;
+          grid-template-areas: "mark" "nav" "cta";
+          justify-items: center;
+          row-gap: 2px; min-height: 0; padding: 16px 0 12px;
+        }
+        .wordmark { grid-area: mark; max-width: 100%; }
+        .head-nav {
+          grid-area: nav; gap: 4px 22px; flex-wrap: wrap;
+          justify-content: center; max-width: 100%;
+        }
+        .head-cta { grid-area: cta; justify-self: center; max-width: 100%; }
+        .head-nav a, .head-cta {
+          display: inline-flex; align-items: center; min-height: 44px;
+          font-size: 0.68rem; letter-spacing: 0.14em; white-space: nowrap;
+        }
+        .wordmark .wm-name { font-size: 1.45rem; letter-spacing: 0.24em; padding-left: 0.24em; }
         .wordmark .wm-sub { font-size: 0.52rem; letter-spacing: 0.12em; padding-left: 0.12em; }
       }
-      @media (max-width: 640px) {
-        .head-nav a:not(:first-child) { display: none; }
-        .head-nav { gap: 0; }
+      @media (max-width: 400px) {
+        .wordmark .wm-name { font-size: 1.22rem; letter-spacing: 0.18em; padding-left: 0.18em; }
+        .wordmark .wm-sub { font-size: 0.48rem; letter-spacing: 0.07em; padding-left: 0.07em; }
+        .head-nav { gap: 4px 18px; }
+        .head-nav a, .head-cta { font-size: 0.62rem; letter-spacing: 0.1em; }
       }
 
       /* ---------- Buttons ---------- */
@@ -129,21 +154,27 @@
       .hero .wrap { position: relative; }
       .hero h1 {
         font-family: "Cormorant Garamond", "Didot", Georgia, serif; font-weight: 500;
-        font-size: clamp(3rem, 7.4vw, 5.6rem); line-height: 1.04; letter-spacing: 0.005em;
+        font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1.04; letter-spacing: 0.005em;
         max-width: 14ch; margin: 28px auto 0;
       }
       .hero h1 em { font-style: italic; font-weight: 500; color: var(--gold-deep); }
       .hero .gold-rule { max-width: 340px; margin: 36px auto 0; }
       .hero-line { color: var(--ink-2); font-size: 1.1rem; max-width: 31rem; margin: 30px auto 0; }
       .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 44px; }
-      .hero-visual { margin: 88px auto 0; max-width: 660px; position: relative; height: 540px; }
+      .hero-visual { margin: 88px auto 0; max-width: 660px; width: 100%; position: relative; height: 540px; }
       @media (max-width: 920px) { .hero { padding: 72px 0 64px; } }
-      @media (max-width: 560px) { .hero-visual { height: 430px; } }
-      @media (max-width: 400px) { .hero-visual { height: 390px; } }
+      @media (max-width: 560px) {
+        .hero-visual { height: 430px; }
+        .hero-actions { flex-direction: column; align-items: stretch; }
+        .hero-actions .btn { width: 100%; }
+        .hero-line { font-size: 1.02rem; }
+      }
+      @media (max-width: 400px) { .hero-visual { height: 372px; } }
+      @media (min-width: 1920px) { .hero-visual { max-width: 720px; } }
 
       /* ---------- Phone artwork ---------- */
       .phone {
-        position: absolute; width: 248px; border-radius: 40px; padding: 10px;
+        position: absolute; width: 248px; max-width: 100%; border-radius: 40px; padding: 10px;
         background: #17150f; box-shadow: var(--shadow);
       }
       .phone .screen { border-radius: 31px; overflow: hidden; height: 496px; position: relative; text-align: left; }
@@ -158,8 +189,9 @@
         .phone .screen { height: 392px; }
       }
       @media (max-width: 400px) {
-        .phone { width: 176px; }
-        .phone .screen { height: 352px; }
+        .phone { width: 160px; }
+        .phone .screen { height: 320px; }
+        .ph-front { top: 36px; }
       }
 
       /* PropGrandeur screen — deep green + gold */
@@ -252,19 +284,25 @@
         border: 1px solid; opacity: 0.5;
       }
       .p-stage .halo.h2 { width: 540px; height: 540px; opacity: 0.25; }
-      @media (max-width: 920px) {
+      @media (max-width: 1024px) {
         .project-panel { grid-template-columns: 1fr; }
         .project-panel.flip .p-copy { order: 1; }
         .project-panel.flip .p-stage { order: 2; }
-        .p-copy { padding: 44px 30px 8px; }
+        .p-copy { padding: 48px 40px 12px; }
         .p-stage { min-height: 0; padding: 44px 16px 52px; }
       }
       @media (max-width: 560px) {
         .project { padding: 40px 0; }
+        .p-copy { padding: 40px 24px 8px; }
+        .project-panel .btn { width: 100%; }
         .p-stage .phone { width: 216px; }
         .p-stage .phone .screen { height: 432px; }
         .p-stage .halo { width: 320px; height: 320px; }
         .p-stage .halo.h2 { width: 400px; height: 400px; }
+      }
+      @media (max-width: 400px) {
+        .p-stage .phone { width: 204px; }
+        .p-stage .phone .screen { height: 408px; }
       }
 
       /* PropGrandeur panel — deep green + gold */
@@ -308,7 +346,7 @@
       }
       .contact .wrap { position: relative; }
       .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
-      @media (max-width: 920px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } .contact { padding: 72px 0 84px; } }
+      @media (max-width: 1024px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } .contact { padding: 72px 0 84px; } }
       .contact h2 {
         font-family: "Cormorant Garamond", "Didot", Georgia, serif; font-weight: 500;
         font-size: clamp(2.6rem, 5.2vw, 3.8rem); line-height: 1.06; margin-top: 18px;
@@ -331,7 +369,13 @@
         padding: 40px 38px; background: var(--card); border-radius: 20px;
         box-shadow: 0 24px 48px rgba(38, 36, 31, 0.08);
       }
-      @media (max-width: 560px) { form.brief { padding: 30px 22px; } }
+      @media (max-width: 560px) {
+        form.brief { padding: 30px 22px; }
+        .form-actions { flex-direction: column; }
+        .form-actions .btn { width: 100%; }
+        .c-link { padding: 16px 2px; }
+        .c-link small { overflow-wrap: anywhere; }
+      }
       form.brief h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.9rem; font-weight: 600; margin: 12px 0 6px; }
       form.brief > p { color: var(--muted); font-size: 0.92rem; margin-bottom: 26px; }
       .field { margin-bottom: 22px; }
@@ -361,6 +405,10 @@
       }
       .foot-mark span { color: var(--gold-deep); }
       .foot-sub { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 12px; }
+      @media (max-width: 560px) {
+        .foot-mark { font-size: 1.02rem; letter-spacing: 0.16em; padding-left: 0.16em; }
+        .foot-sub { font-size: 0.7rem; letter-spacing: 0.1em; }
+      }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
