@@ -1,4 +1,4 @@
-# Prince Kumar · Design Atelier
+# Prince Kumar · UI/UX Designer
 
 UI/UX design portfolio for Prince Kumar, showcasing three app designs:
 
