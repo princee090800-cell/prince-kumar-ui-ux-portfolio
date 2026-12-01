@@ -4,28 +4,38 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="Prince Kumar — UI/UX designer. Portfolio of three complete mobile app designs: PropGrandeur Workforce, LVLUP and CRAVD, with full Figma files." />
+    <meta name="description" content="Prince Kumar · Design Atelier — UI/UX portfolio. Three complete mobile app designs: PropGrandeur Workforce, LVLUP and CRAVD, with full Figma files." />
     <link rel="icon" href="data:," />
-    <title>Prince Kumar · Apps, Designed Beautifully</title>
+    <title>Prince Kumar · Design Atelier — UI/UX Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --white: #ffffff;
-        --panel: #f4f3f0;
-        --ink: #111111;
-        --ink-2: #3d3d3d;
-        --muted: #8a8578;
-        --faint: #b9b4a8;
-        --line: #e4e1da;
-        --shadow: 0 24px 50px rgba(17, 17, 17, 0.08);
+        --bg: #faf7f0;
+        --bg-deep: #f2ead9;
+        --card: #fffdf8;
+        --ink: #26241f;
+        --ink-2: #4c473c;
+        --muted: #8d8168;
+        --faint: #c9bb9c;
+        --gold: #b08d57;
+        --gold-deep: #97743f;
+        --gold-soft: #dcc69c;
+        --line: #e7dcc4;
+        --green: #17382a;
+        --green-2: #1f4a36;
+        --lime: #c8ff36;
+        --char: #101210;
+        --red: #b83425;
+        --butter: #f1c65a;
+        --shadow: 0 30px 60px rgba(38, 36, 31, 0.14);
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        background: var(--white);
+        background: var(--bg);
         color: var(--ink);
         font-family: "Manrope", system-ui, sans-serif;
         font-size: 16px;
@@ -35,37 +45,52 @@
       h1, h2, h3, p, ul, figure { margin: 0; }
       ul { padding: 0; list-style: none; }
       a { color: inherit; }
-      ::selection { background: var(--ink); color: var(--white); }
-      .serif { font-family: "Playfair Display", "Didot", Georgia, serif; }
+      ::selection { background: var(--gold); color: #fff; }
+      .serif { font-family: "Cormorant Garamond", "Didot", Georgia, serif; }
 
-      .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+      .wrap { max-width: 1220px; margin: 0 auto; padding: 0 32px; }
       @media (max-width: 560px) { .wrap { padding: 0 20px; } }
 
       .label {
-        font-size: 0.72rem; font-weight: 700;
-        letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted);
+        font-size: 0.7rem; font-weight: 800;
+        letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-deep);
+      }
+      .gold-rule { display: flex; align-items: center; gap: 14px; }
+      .gold-rule::before, .gold-rule::after {
+        content: ""; height: 1px; flex: 1;
+        background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+      }
+      .gold-rule .diamond {
+        width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); flex: none;
       }
 
       /* ---------- Header ---------- */
-      .site-head { border-bottom: 1px solid var(--line); }
+      .site-head {
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #fdfaf3, var(--bg));
+      }
       .head-in {
         display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-        min-height: 76px; gap: 16px;
+        min-height: 84px; gap: 16px;
       }
       .head-nav { display: flex; gap: 30px; }
       .head-nav a, .head-cta {
-        text-decoration: none; font-size: 0.74rem; font-weight: 700;
-        letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2);
+        text-decoration: none; font-size: 0.72rem; font-weight: 800;
+        letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-2);
         padding: 10px 0;
       }
-      .head-nav a:hover, .head-cta:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-      .head-cta { justify-self: end; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
-      .head-cta:hover { text-decoration: none; opacity: 0.6; }
-      .wordmark {
-        font-family: "Playfair Display", "Didot", Georgia, serif;
-        font-size: clamp(1.35rem, 3.4vw, 1.9rem); font-weight: 500;
-        letter-spacing: 0.34em; text-transform: uppercase; text-decoration: none;
-        text-align: center; white-space: nowrap; padding-left: 0.34em;
+      .head-nav a:hover, .head-cta:hover { color: var(--gold-deep); }
+      .head-cta { justify-self: end; color: var(--ink); border-bottom: 1px solid var(--gold); padding-bottom: 3px; }
+      .wordmark { text-decoration: none; text-align: center; line-height: 1.15; }
+      .wordmark .wm-name {
+        display: block;
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif;
+        font-size: clamp(1.5rem, 3.6vw, 2.05rem); font-weight: 600;
+        letter-spacing: 0.3em; text-transform: uppercase; padding-left: 0.3em; white-space: nowrap;
+      }
+      .wordmark .wm-sub {
+        display: block; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.52em;
+        text-transform: uppercase; color: var(--gold-deep); padding-left: 0.52em; margin-top: 3px;
       }
       @media (max-width: 640px) {
         .head-nav a:not(:first-child) { display: none; }
@@ -75,161 +100,241 @@
       /* ---------- Buttons ---------- */
       .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-        min-height: 52px; padding: 14px 38px;
-        font-size: 0.76rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
-        text-decoration: none; border: 1px solid var(--ink); border-radius: 0;
-        transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+        min-height: 54px; padding: 15px 40px;
+        font-size: 0.76rem; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase;
+        text-decoration: none; border: 1px solid var(--gold); border-radius: 999px;
+        transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
       }
-      .btn-dark { background: var(--ink); color: var(--white); }
-      .btn-dark:hover { background: transparent; color: var(--ink); }
+      .btn-gold { background: var(--gold); color: #fff; box-shadow: 0 14px 30px rgba(176, 141, 87, 0.32); }
+      .btn-gold:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
       .btn-line { background: transparent; color: var(--ink); border-color: var(--ink); }
-      .btn-line:hover { background: var(--ink); color: var(--white); }
+      .btn-line:hover { background: var(--ink); color: var(--bg); }
+      .btn-lime { background: var(--lime); border-color: var(--lime); color: #101210; box-shadow: 0 14px 30px rgba(200, 255, 54, 0.18); }
+      .btn-lime:hover { background: transparent; color: var(--lime); }
+      .btn-red { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 14px 30px rgba(184, 52, 37, 0.28); }
+      .btn-red:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
       /* ---------- Hero ---------- */
-      .hero { padding: 110px 0 96px; text-align: center; }
-      .hero .rule { width: 56px; height: 1px; background: var(--ink); margin: 30px auto 0; }
-      .hero h1 {
-        font-family: "Playfair Display", "Didot", Georgia, serif; font-weight: 400;
-        font-size: clamp(2.9rem, 7vw, 5.2rem); line-height: 1.08; letter-spacing: 0.01em;
-        max-width: 15ch; margin: 26px auto 0;
+      .hero {
+        position: relative; overflow: hidden;
+        padding: 104px 0 90px; text-align: center;
+        background:
+          radial-gradient(720px 420px at 50% -60px, rgba(176, 141, 87, 0.30), rgba(176, 141, 87, 0) 70%),
+          radial-gradient(520px 320px at 88% 30%, rgba(220, 198, 156, 0.35), rgba(220, 198, 156, 0) 70%),
+          linear-gradient(180deg, #fdfaf2 0%, var(--bg) 78%);
       }
-      .hero h1 em { font-style: italic; font-weight: 400; }
-      .hero-line { color: var(--ink-2); font-size: 1.08rem; max-width: 30rem; margin: 28px auto 0; }
+      .hero .wrap { position: relative; }
+      .hero h1 {
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif; font-weight: 500;
+        font-size: clamp(3rem, 7.4vw, 5.6rem); line-height: 1.04; letter-spacing: 0.005em;
+        max-width: 14ch; margin: 28px auto 0;
+      }
+      .hero h1 em { font-style: italic; font-weight: 500; color: var(--gold-deep); }
+      .hero .gold-rule { max-width: 340px; margin: 36px auto 0; }
+      .hero-line { color: var(--ink-2); font-size: 1.1rem; max-width: 31rem; margin: 30px auto 0; }
       .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 44px; }
-      .hero-visual { margin: 84px auto 0; max-width: 640px; position: relative; height: 520px; }
+      .hero-visual { margin: 88px auto 0; max-width: 660px; position: relative; height: 540px; }
       @media (max-width: 920px) { .hero { padding: 72px 0 64px; } }
-      @media (max-width: 560px) { .hero-visual { height: 420px; } }
-      @media (max-width: 400px) { .hero-visual { height: 380px; } }
+      @media (max-width: 560px) { .hero-visual { height: 430px; } }
+      @media (max-width: 400px) { .hero-visual { height: 390px; } }
 
       /* ---------- Phone artwork ---------- */
       .phone {
-        position: absolute; width: 240px; border-radius: 38px; padding: 9px;
-        background: #141414; box-shadow: var(--shadow);
+        position: absolute; width: 248px; border-radius: 40px; padding: 10px;
+        background: #17150f; box-shadow: var(--shadow);
       }
-      .phone .screen { border-radius: 30px; overflow: hidden; height: 480px; position: relative; text-align: left; }
+      .phone .screen { border-radius: 31px; overflow: hidden; height: 496px; position: relative; text-align: left; }
       .phone .notch {
-        position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
-        width: 74px; height: 18px; border-radius: 999px; background: #141414; z-index: 3;
+        position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+        width: 76px; height: 19px; border-radius: 999px; background: #17150f; z-index: 3;
       }
-      .ph-back { right: 4px; top: 0; transform: rotate(3deg); }
-      .ph-front { left: 4px; top: 40px; transform: rotate(-2.5deg); z-index: 2; }
+      .ph-back { right: 2px; top: 0; transform: rotate(3deg); }
+      .ph-front { left: 2px; top: 44px; transform: rotate(-2.5deg); z-index: 2; }
       @media (max-width: 560px) {
-        .phone { width: 192px; }
-        .phone .screen { height: 384px; }
+        .phone { width: 196px; }
+        .phone .screen { height: 392px; }
       }
       @media (max-width: 400px) {
-        .phone { width: 172px; }
-        .phone .screen { height: 344px; }
+        .phone { width: 176px; }
+        .phone .screen { height: 352px; }
       }
 
-      /* PropGrandeur screen — white & black */
-      .scr-pg { background: #faf9f6; color: #111; padding: 42px 16px 16px; font-size: 11px; line-height: 1.5; }
-      .scr-pg .app { font-family: "Playfair Display", Georgia, serif; font-size: 19px; font-weight: 600; letter-spacing: 0.02em; }
-      .scr-pg .sub { color: #8a8578; font-size: 10px; margin: 2px 0 14px; letter-spacing: 0.08em; text-transform: uppercase; }
-      .pg-item { background: #fff; border: 1px solid #e7e4dc; padding: 12px 13px; margin-bottom: 10px; }
-      .pg-item b { display: block; font-size: 12px; font-weight: 700; }
-      .pg-item span { color: #8a8578; font-size: 10px; }
-      .pg-item .dot { float: right; width: 7px; height: 7px; border-radius: 50%; background: #111; margin-top: 4px; }
-      .pg-rule { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 11px; color: #3d3d3d; }
-      .pg-tick { width: 15px; height: 15px; border-radius: 50%; background: #111; color: #fff; font-size: 9px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
-      .pg-tick.open { background: #d9d5ca; }
+      /* PropGrandeur screen — deep green + gold */
+      .scr-pg { background: #f7f3e8; color: #20302a; padding: 0 0 16px; font-size: 11px; line-height: 1.5; }
+      .scr-pg .pg-head { background: var(--green); color: #f3ecd9; padding: 44px 16px 14px; }
+      .scr-pg .app { font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; font-weight: 600; letter-spacing: 0.02em; }
+      .scr-pg .sub { color: var(--gold-soft); font-size: 9.5px; margin-top: 2px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+      .scr-pg .pg-body { padding: 14px 16px 0; }
+      .pg-item { background: #fffdf8; border: 1px solid #e3d9bf; border-top: 2px solid var(--gold); padding: 12px 13px; margin-bottom: 10px; }
+      .pg-item b { display: block; font-size: 12px; font-weight: 700; color: #1c2b24; }
+      .pg-item span { color: #7d7460; font-size: 10px; }
+      .pg-item .dot { float: right; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-top: 4px; }
+      .pg-rule { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 11px; color: #3c4a43; }
+      .pg-tick { width: 15px; height: 15px; border-radius: 50%; background: var(--green); color: var(--gold-soft); font-size: 9px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+      .pg-tick.open { background: #ddd3b8; color: #7d7460; }
 
-      /* LVLUP screen — black */
-      .scr-lvl { background: #101010; color: #f5f4f0; padding: 42px 16px 16px; font-size: 11px; line-height: 1.5; }
+      /* LVLUP screen — charcoal + lime */
+      .scr-lvl { background: #0e100c; color: #f2f5e9; padding: 44px 16px 16px; font-size: 11px; line-height: 1.5; }
       .scr-lvl .row { display: flex; align-items: center; justify-content: space-between; }
       .scr-lvl .app { font-weight: 800; letter-spacing: 0.16em; font-size: 13px; }
-      .lvl-lvl { border: 1px solid rgba(245,244,240,.5); color: #f5f4f0; border-radius: 999px; padding: 3px 9px; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; }
-      .lvl-card { background: #1d1d1d; padding: 13px 14px; margin-top: 12px; }
+      .scr-lvl .app i { font-style: normal; color: var(--lime); }
+      .lvl-lvl { border: 1px solid rgba(200,255,54,.55); color: var(--lime); border-radius: 999px; padding: 3px 9px; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; }
+      .lvl-card { background: #191c16; border: 1px solid #262a20; padding: 13px 14px; margin-top: 12px; }
       .lvl-card b { display: block; font-size: 12px; }
-      .lvl-card span { color: #a49e90; font-size: 10px; }
-      .lvl-bar { height: 4px; background: rgba(245,244,240,.16); margin-top: 9px; overflow: hidden; }
-      .lvl-bar i { display: block; height: 100%; background: #f5f4f0; }
-      .lvl-tag { float: right; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; color: #f5f4f0; border: 1px solid rgba(245,244,240,.4); padding: 2px 7px; border-radius: 99px; }
+      .lvl-card span { color: #9aa48c; font-size: 10px; }
+      .lvl-bar { height: 4px; background: rgba(242,245,233,.14); margin-top: 9px; overflow: hidden; border-radius: 99px; }
+      .lvl-bar i { display: block; height: 100%; background: var(--lime); }
+      .lvl-tag { float: right; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: #101210; background: var(--lime); padding: 2px 7px; border-radius: 99px; }
       .lvl-dots { display: flex; gap: 5px; margin-top: 10px; }
-      .lvl-dots i { flex: 1; height: 5px; background: #f5f4f0; }
-      .lvl-dots i.off { background: rgba(245,244,240,.18); }
+      .lvl-dots i { flex: 1; height: 5px; background: var(--lime); border-radius: 99px; }
+      .lvl-dots i.off { background: rgba(242,245,233,.16); }
 
-      /* CRAVD screen — white & black */
-      .scr-crv { background: #faf9f6; color: #111; padding: 42px 16px 16px; font-size: 11px; line-height: 1.5; }
-      .scr-crv .app { font-weight: 800; letter-spacing: 0.08em; font-size: 15px; }
-      .scr-crv .sub { color: #8a8578; font-size: 10px; margin: 2px 0 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+      /* CRAVD screen — warm paper + red */
+      .scr-crv { background: #f7f2e7; color: #2b2118; padding: 44px 16px 16px; font-size: 11px; line-height: 1.5; }
+      .scr-crv .app { font-weight: 800; letter-spacing: 0.06em; font-size: 16px; }
+      .scr-crv .app i { font-style: normal; color: var(--red); }
+      .scr-crv .sub { color: #96876c; font-size: 10px; margin: 2px 0 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
       .crv-moods { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-      .crv-mood { border: 1px solid #cfccc2; border-radius: 999px; padding: 4px 10px; font-size: 9.5px; font-weight: 700; color: #3d3d3d; }
-      .crv-mood.on { background: #111; border-color: #111; color: #fff; }
-      .crv-item { background: #fff; border: 1px solid #e7e4dc; padding: 12px 13px; margin-bottom: 10px; }
+      .crv-mood { border: 1px solid #d8cbb0; border-radius: 999px; padding: 4px 10px; font-size: 9.5px; font-weight: 700; color: #5c5142; background: #fffdf8; }
+      .crv-mood.on { background: var(--red); border-color: var(--red); color: #fff; }
+      .crv-item { background: #fffdf8; border: 1px solid #e6dbc2; padding: 12px 13px; margin-bottom: 10px; }
       .crv-item b { display: block; font-size: 12px; font-weight: 700; }
-      .crv-item span { color: #8a8578; font-size: 10px; }
-      .crv-price { float: right; font-weight: 800; font-size: 12px; }
+      .crv-item span { color: #96876c; font-size: 10px; }
+      .crv-price { float: right; font-weight: 800; font-size: 12px; color: var(--red); }
       .crv-track { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
-      .crv-track i { flex: 1; height: 4px; background: #111; }
-      .crv-track i.off { background: #ddd9cd; }
-      .crv-steps { display: flex; justify-content: space-between; margin-top: 6px; font-size: 8.5px; color: #8a8578; font-weight: 600; }
+      .crv-track i { flex: 1; height: 4px; background: var(--red); border-radius: 99px; }
+      .crv-track i.off { background: #e3d7bd; }
+      .crv-steps { display: flex; justify-content: space-between; margin-top: 6px; font-size: 8.5px; color: #96876c; font-weight: 700; }
 
       /* ---------- Work ---------- */
-      .work { padding: 40px 0 20px; }
-      .work-head { text-align: center; padding-bottom: 10px; }
+      .work { padding: 30px 0 10px; }
+      .work-head { text-align: center; padding-bottom: 8px; }
       .work-head h2 {
-        font-family: "Playfair Display", "Didot", Georgia, serif; font-weight: 400;
-        font-size: clamp(2.2rem, 4.6vw, 3.2rem); margin-top: 16px;
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif; font-weight: 500;
+        font-size: clamp(2.5rem, 5vw, 3.6rem); margin-top: 16px; line-height: 1.05;
       }
-      .work-head .rule { width: 56px; height: 1px; background: var(--ink); margin: 26px auto 0; }
+      .work-head h2 em { font-style: italic; color: var(--gold-deep); }
+      .work-head .gold-rule { max-width: 300px; margin: 28px auto 0; }
 
-      .project { padding: 84px 0; }
-      .project + .project { border-top: 1px solid var(--line); }
-      .p-top { text-align: center; max-width: 620px; margin: 0 auto 54px; }
+      .project { padding: 64px 0; }
+      .project-panel {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0; overflow: hidden;
+        border-radius: 28px; box-shadow: var(--shadow);
+      }
+      .project-panel.flip .p-copy { order: 2; }
+      .project-panel.flip .p-stage { order: 1; }
+      .p-copy { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; }
       .p-num {
-        font-family: "Playfair Display", Georgia, serif; font-style: italic;
-        font-size: 1.05rem; color: var(--faint); display: block; margin-bottom: 14px;
+        font-family: "Cormorant Garamond", Georgia, serif; font-style: italic;
+        font-size: 1.15rem; display: block; margin-bottom: 16px;
       }
-      .p-top h3 {
-        font-family: "Playfair Display", "Didot", Georgia, serif; font-weight: 500;
-        font-size: clamp(2.2rem, 4.6vw, 3.3rem); line-height: 1.1; margin: 14px 0 18px;
+      .p-copy h3 {
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif; font-weight: 600;
+        font-size: clamp(2.3rem, 4.2vw, 3.3rem); line-height: 1.06; margin: 14px 0 18px;
       }
-      .p-desc { color: var(--ink-2); font-size: 1.06rem; }
-      .p-visual {
-        background: var(--panel);
-        min-height: 560px; display: flex; align-items: center; justify-content: center;
-        padding: 56px 20px;
+      .p-desc { font-size: 1.05rem; max-width: 26rem; }
+      .p-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 36px; }
+      .p-chip {
+        font-size: 0.68rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+        padding: 8px 14px; border-radius: 999px; border: 1px solid;
       }
-      .p-visual .phone { position: relative; transform: rotate(-2deg); width: 232px; flex: none; }
-      .p-visual .phone .screen { height: 464px; }
-      .p-action { text-align: center; margin-top: 54px; }
+      .p-stage {
+        position: relative; display: flex; align-items: center; justify-content: center;
+        padding: 64px 24px; min-height: 620px; overflow: hidden;
+      }
+      .p-stage .phone { position: relative; transform: rotate(-2deg); width: 252px; flex: none; }
+      .p-stage .phone .screen { height: 504px; }
+      .p-stage .halo {
+        position: absolute; width: 430px; height: 430px; border-radius: 50%;
+        border: 1px solid; opacity: 0.5;
+      }
+      .p-stage .halo.h2 { width: 540px; height: 540px; opacity: 0.25; }
+      @media (max-width: 920px) {
+        .project-panel { grid-template-columns: 1fr; }
+        .project-panel.flip .p-copy { order: 1; }
+        .project-panel.flip .p-stage { order: 2; }
+        .p-copy { padding: 44px 30px 8px; }
+        .p-stage { min-height: 0; padding: 44px 16px 52px; }
+      }
       @media (max-width: 560px) {
-        .project { padding: 60px 0; }
-        .p-visual { min-height: 460px; padding: 40px 16px; }
-        .p-visual .phone { width: 200px; }
-        .p-visual .phone .screen { height: 400px; }
+        .project { padding: 40px 0; }
+        .p-stage .phone { width: 216px; }
+        .p-stage .phone .screen { height: 432px; }
+        .p-stage .halo { width: 320px; height: 320px; }
+        .p-stage .halo.h2 { width: 400px; height: 400px; }
       }
+
+      /* PropGrandeur panel — deep green + gold */
+      .panel-pg { background: var(--green); color: #f3ecd9; }
+      .panel-pg .p-copy { background: linear-gradient(160deg, var(--green-2), var(--green) 55%); }
+      .panel-pg .p-num { color: var(--gold-soft); }
+      .panel-pg .label { color: var(--gold-soft); }
+      .panel-pg .p-desc { color: #d9dfd2; }
+      .panel-pg .p-chip { border-color: rgba(220,198,156,.55); color: var(--gold-soft); }
+      .panel-pg .p-stage { background: radial-gradient(420px 420px at 50% 42%, rgba(220,198,156,.22), rgba(220,198,156,0) 70%), #122b20; }
+      .panel-pg .halo { border-color: rgba(220,198,156,.6); }
+
+      /* LVLUP panel — charcoal + lime */
+      .panel-lvl { background: var(--char); color: #f2f5e9; }
+      .panel-lvl .p-copy { background: linear-gradient(160deg, #171a14, var(--char) 55%); }
+      .panel-lvl .p-num { color: var(--lime); }
+      .panel-lvl .label { color: var(--lime); }
+      .panel-lvl .p-desc { color: #c3cbb4; }
+      .panel-lvl .p-chip { border-color: rgba(200,255,54,.45); color: var(--lime); }
+      .panel-lvl .p-stage { background: radial-gradient(420px 420px at 50% 42%, rgba(200,255,54,.13), rgba(200,255,54,0) 70%), #0a0c09; }
+      .panel-lvl .halo { border-color: rgba(200,255,54,.5); }
+
+      /* CRAVD panel — warm paper + red */
+      .panel-crv { background: #f3ecdb; color: var(--ink); border: 1px solid var(--line); }
+      .panel-crv .p-copy { background: linear-gradient(160deg, #fbf6ea, #f3ecdb 60%); }
+      .panel-crv .p-num { color: var(--red); }
+      .panel-crv .label { color: var(--red); }
+      .panel-crv .p-desc { color: var(--ink-2); }
+      .panel-crv .p-chip { border-color: rgba(184,52,37,.45); color: var(--red); }
+      .panel-crv .btn { background: #b83425; border-color: #b83425; color: #fff; box-shadow: 0 14px 30px rgba(184, 52, 37, 0.28); }
+      .panel-crv .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .panel-crv .p-stage { background: radial-gradient(420px 420px at 50% 42%, rgba(241,198,90,.4), rgba(241,198,90,0) 70%), #efe5cd; }
+      .panel-crv .halo { border-color: rgba(184,52,37,.4); }
 
       /* ---------- Contact ---------- */
-      .contact { padding: 110px 0 120px; border-top: 1px solid var(--line); margin-top: 30px; }
+      .contact { padding: 100px 0 110px; margin-top: 40px; position: relative; }
+      .contact::before {
+        content: ""; position: absolute; inset: 0;
+        background: radial-gradient(640px 340px at 12% 0%, rgba(176,141,87,.16), rgba(176,141,87,0) 70%);
+        pointer-events: none;
+      }
+      .contact .wrap { position: relative; }
       .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
       @media (max-width: 920px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } .contact { padding: 72px 0 84px; } }
       .contact h2 {
-        font-family: "Playfair Display", "Didot", Georgia, serif; font-weight: 400;
-        font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.1; margin-top: 18px;
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif; font-weight: 500;
+        font-size: clamp(2.6rem, 5.2vw, 3.8rem); line-height: 1.06; margin-top: 18px;
       }
-      .contact h2 em { font-style: italic; }
+      .contact h2 em { font-style: italic; color: var(--gold-deep); }
       .contact-note { color: var(--ink-2); margin: 20px 0 38px; max-width: 24rem; }
       .c-links { border-top: 1px solid var(--line); }
       .c-link {
         display: flex; align-items: center; justify-content: space-between; gap: 14px;
         padding: 20px 2px; border-bottom: 1px solid var(--line); text-decoration: none; min-height: 64px;
       }
-      .c-link b { font-size: 1rem; font-weight: 600; }
+      .c-link b { font-size: 1rem; font-weight: 700; }
       .c-link small { display: block; color: var(--muted); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.04em; }
-      .c-link .arr { font-size: 1.15rem; transition: transform 0.25s ease; }
+      .c-link .arr { font-size: 1.15rem; color: var(--gold-deep); transition: transform 0.25s ease; }
       .c-link:hover .arr { transform: translateX(4px); }
-      .c-link:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+      .c-link:hover b { color: var(--gold-deep); }
 
-      form.brief { border: 1px solid var(--line); padding: 38px 36px; background: var(--white); }
-      @media (max-width: 560px) { form.brief { padding: 28px 22px; } }
-      form.brief h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; font-weight: 500; margin: 12px 0 6px; }
+      form.brief {
+        border: 1px solid var(--line); border-top: 3px solid var(--gold);
+        padding: 40px 38px; background: var(--card); border-radius: 20px;
+        box-shadow: 0 24px 48px rgba(38, 36, 31, 0.08);
+      }
+      @media (max-width: 560px) { form.brief { padding: 30px 22px; } }
+      form.brief h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.9rem; font-weight: 600; margin: 12px 0 6px; }
       form.brief > p { color: var(--muted); font-size: 0.92rem; margin-bottom: 26px; }
       .field { margin-bottom: 22px; }
       .field label {
-        display: block; font-size: 0.7rem; font-weight: 700;
-        letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px;
+        display: block; font-size: 0.68rem; font-weight: 800;
+        letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px;
       }
       .field input, .field select, .field textarea {
         width: 100%; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
@@ -237,18 +342,22 @@
         padding: 10px 2px; min-height: 46px;
       }
       .field textarea { min-height: 88px; resize: vertical; }
-      .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--ink); }
-      .field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+      .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--gold); }
+      .field input::placeholder, .field textarea::placeholder { color: #bdb096; }
       .form-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-      .form-actions .btn { min-height: 48px; padding: 12px 26px; cursor: pointer; font-family: inherit; }
+      .form-actions .btn { min-height: 50px; padding: 13px 28px; cursor: pointer; font-family: inherit; }
       .form-note { font-size: 0.85rem; color: var(--muted); margin-top: 14px; min-height: 1.2em; }
 
-      footer { border-top: 1px solid var(--line); padding: 44px 0 40px; text-align: center; }
-      .foot-mark {
-        font-family: "Playfair Display", Georgia, serif; font-size: 1.05rem; font-weight: 500;
-        letter-spacing: 0.3em; text-transform: uppercase; padding-left: 0.3em;
+      footer {
+        border-top: 1px solid var(--line); padding: 52px 0 44px; text-align: center;
+        background: linear-gradient(180deg, var(--bg), var(--bg-deep));
       }
-      .foot-sub { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 10px; }
+      .foot-mark {
+        font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3rem; font-weight: 600;
+        letter-spacing: 0.26em; text-transform: uppercase; padding-left: 0.26em;
+      }
+      .foot-mark span { color: var(--gold-deep); }
+      .foot-sub { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 12px; }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -264,7 +373,10 @@
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a class="wordmark" href="#top">Prince Kumar</a>
+        <a class="wordmark" href="#top">
+          <span class="wm-name">Prince Kumar</span>
+          <span class="wm-sub">Design Atelier</span>
+        </a>
         <a class="head-cta" href="#contact">Start a Project</a>
       </div>
     </header>
@@ -274,11 +386,11 @@
       <div class="hero">
         <div class="wrap">
           <span class="label">UI/UX Designer · Vasai–Virar, India</span>
-          <h1>Apps, designed <em>beautifully</em> — end to end.</h1>
-          <div class="rule" aria-hidden="true"></div>
+          <h1>Apps, designed <em>beautifully.</em></h1>
+          <div class="gold-rule" aria-hidden="true"><span class="diamond"></span></div>
           <p class="hero-line">I'm Prince Kumar. I design complete mobile apps — every screen, one consistent system, ready to build.</p>
           <div class="hero-actions">
-            <a class="btn btn-dark" href="#work">View My Work</a>
+            <a class="btn btn-gold" href="#work">View My Work</a>
             <a class="btn btn-line" href="https://wa.me/917758841245?text=Hi%20Prince%2C%20I%20saw%20your%20UI%2FUX%20portfolio%20and%20I%27d%20like%20to%20discuss%20an%20app%20design%20project." target="_blank" rel="noopener">WhatsApp Me</a>
           </div>
 
@@ -287,7 +399,7 @@
               <div class="notch"></div>
               <div class="screen scr-lvl">
                 <div class="row">
-                  <span class="app">LVLUP</span>
+                  <span class="app">LVL<i>UP</i></span>
                   <span class="lvl-lvl">LEVEL 7</span>
                 </div>
                 <div class="lvl-card">
@@ -310,22 +422,26 @@
             <div class="phone ph-front">
               <div class="notch"></div>
               <div class="screen scr-pg">
-                <div class="app">PropGrandeur</div>
-                <p class="sub">Workforce · Team dashboard</p>
-                <div class="pg-item">
-                  <span class="dot"></span>
-                  <b>Site visit — Andheri West</b>
-                  <span>Field team · 11:30 AM</span>
+                <div class="pg-head">
+                  <div class="app">PropGrandeur</div>
+                  <p class="sub">Workforce · Team dashboard</p>
                 </div>
-                <div class="pg-item">
-                  <b>Today's checklist</b>
-                  <div class="pg-rule"><span class="pg-tick">✓</span> Attendance marked</div>
-                  <div class="pg-rule"><span class="pg-tick">✓</span> Leads follow-up done</div>
-                  <div class="pg-rule"><span class="pg-tick open">·</span> Site report pending</div>
-                </div>
-                <div class="pg-item">
-                  <b>Team present — 18 / 20</b>
-                  <span>Across 3 project sites</span>
+                <div class="pg-body">
+                  <div class="pg-item">
+                    <span class="dot"></span>
+                    <b>Site visit — Andheri West</b>
+                    <span>Field team · 11:30 AM</span>
+                  </div>
+                  <div class="pg-item">
+                    <b>Today's checklist</b>
+                    <div class="pg-rule"><span class="pg-tick">✓</span> Attendance marked</div>
+                    <div class="pg-rule"><span class="pg-tick">✓</span> Leads follow-up done</div>
+                    <div class="pg-rule"><span class="pg-tick open">·</span> Site report pending</div>
+                  </div>
+                  <div class="pg-item">
+                    <b>Team present — 18 / 20</b>
+                    <span>Across 3 project sites</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -338,125 +454,153 @@
         <div class="wrap">
           <div class="work-head">
             <span class="label">The Collection</span>
-            <h2>Selected Work</h2>
-            <div class="rule" aria-hidden="true"></div>
+            <h2>Selected <em>Work</em></h2>
+            <div class="gold-rule" aria-hidden="true"><span class="diamond"></span></div>
           </div>
 
-          <!-- Project 1 -->
+          <!-- Project 1 — PropGrandeur -->
           <article class="project">
-            <div class="p-top">
-              <span class="p-num">— No. 01 —</span>
-              <span class="label">Mobile + Admin · 69 Screens</span>
-              <h3>PropGrandeur Workforce</h3>
-              <p class="p-desc">A workforce app for real-estate field teams — site visits, attendance and daily reports, with a matching admin console.</p>
-            </div>
-            <div class="p-visual" aria-hidden="true">
-              <div class="phone">
-                <div class="notch"></div>
-                <div class="screen scr-pg">
-                  <div class="app">PropGrandeur</div>
-                  <p class="sub">Workforce · UI/UX Design v3</p>
-                  <div class="pg-item">
-                    <span class="dot"></span>
-                    <b>Site visit — Bandra West</b>
-                    <span>Client walkthrough · 4:00 PM</span>
-                  </div>
-                  <div class="pg-item">
-                    <b>Team tasks</b>
-                    <div class="pg-rule"><span class="pg-tick">✓</span> Morning attendance</div>
-                    <div class="pg-rule"><span class="pg-tick">✓</span> Lead allocation</div>
-                    <div class="pg-rule"><span class="pg-tick open">·</span> Daily report</div>
-                  </div>
-                  <div class="pg-item">
-                    <b>Weekly target — on track</b>
-                    <span>Site visits &amp; follow-ups</span>
+            <div class="project-panel panel-pg">
+              <div class="p-copy">
+                <span class="p-num">— No. 01 —</span>
+                <span class="label">Real-Estate Workforce</span>
+                <h3>PropGrandeur Workforce</h3>
+                <p class="p-desc">A workforce app for real-estate field teams — site visits, attendance and daily reports, with a matching admin console.</p>
+                <div class="p-meta">
+                  <span class="p-chip">69 Screens</span>
+                  <span class="p-chip">Mobile + Admin</span>
+                </div>
+                <div>
+                  <a class="btn btn-gold" href="https://www.figma.com/design/A2gXtQTl1IElpp5qBcvDaj/PropGrandeur-Workforce-%E2%80%94-UI-UX-Design-v3" target="_blank" rel="noopener">View in Figma</a>
+                </div>
+              </div>
+              <div class="p-stage" aria-hidden="true">
+                <span class="halo"></span>
+                <span class="halo h2"></span>
+                <div class="phone">
+                  <div class="notch"></div>
+                  <div class="screen scr-pg">
+                    <div class="pg-head">
+                      <div class="app">PropGrandeur</div>
+                      <p class="sub">Workforce · UI/UX Design v3</p>
+                    </div>
+                    <div class="pg-body">
+                      <div class="pg-item">
+                        <span class="dot"></span>
+                        <b>Site visit — Bandra West</b>
+                        <span>Client walkthrough · 4:00 PM</span>
+                      </div>
+                      <div class="pg-item">
+                        <b>Team tasks</b>
+                        <div class="pg-rule"><span class="pg-tick">✓</span> Morning attendance</div>
+                        <div class="pg-rule"><span class="pg-tick">✓</span> Lead allocation</div>
+                        <div class="pg-rule"><span class="pg-tick open">·</span> Daily report</div>
+                      </div>
+                      <div class="pg-item">
+                        <b>Weekly target — on track</b>
+                        <span>Site visits &amp; follow-ups</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="p-action">
-              <a class="btn btn-dark" href="https://www.figma.com/design/A2gXtQTl1IElpp5qBcvDaj/PropGrandeur-Workforce-%E2%80%94-UI-UX-Design-v3" target="_blank" rel="noopener">View in Figma</a>
             </div>
           </article>
 
-          <!-- Project 2 -->
+          <!-- Project 2 — LVLUP -->
           <article class="project">
-            <div class="p-top">
-              <span class="p-num">— No. 02 —</span>
-              <span class="label">Mobile + Admin · 112 Screens</span>
-              <h3>LVLUP</h3>
-              <p class="p-desc">A fitness app designed like a game — workouts earn XP, quests keep streaks alive, and recovery matters as much as training.</p>
-            </div>
-            <div class="p-visual" aria-hidden="true">
-              <div class="phone">
-                <div class="notch"></div>
-                <div class="screen scr-lvl">
-                  <div class="row">
-                    <span class="app">LVLUP</span>
-                    <span class="lvl-lvl">LEVEL 7</span>
-                  </div>
-                  <div class="lvl-card">
-                    <b>Today's session</b>
-                    <span>Strength · 45 min</span>
-                    <div class="lvl-bar"><i style="width:58%"></i></div>
-                  </div>
-                  <div class="lvl-card">
-                    <span class="lvl-tag">BADGE</span>
-                    <b>Early Riser unlocked</b>
-                    <span>5 workouts before 8 AM</span>
-                  </div>
-                  <div class="lvl-card">
-                    <b>Weekly progress</b>
-                    <span>XP, streaks &amp; recovery</span>
+            <div class="project-panel panel-lvl flip">
+              <div class="p-copy">
+                <span class="p-num">— No. 02 —</span>
+                <span class="label">Gamified Fitness</span>
+                <h3>LVLUP</h3>
+                <p class="p-desc">A fitness app designed like a game — workouts earn XP, quests keep streaks alive, and recovery matters as much as training.</p>
+                <div class="p-meta">
+                  <span class="p-chip">112 Screens</span>
+                  <span class="p-chip">Mobile + Admin</span>
+                </div>
+                <div>
+                  <a class="btn btn-lime" href="https://www.figma.com/design/mO1vJ9xxt9FOhRUIndXJFx/LVLUP-%E2%80%94-Official-App---Interactive-Prototype-V1.0" target="_blank" rel="noopener">View in Figma</a>
+                </div>
+              </div>
+              <div class="p-stage" aria-hidden="true">
+                <span class="halo"></span>
+                <span class="halo h2"></span>
+                <div class="phone">
+                  <div class="notch"></div>
+                  <div class="screen scr-lvl">
+                    <div class="row">
+                      <span class="app">LVL<i>UP</i></span>
+                      <span class="lvl-lvl">LEVEL 7</span>
+                    </div>
+                    <div class="lvl-card">
+                      <b>Today's session</b>
+                      <span>Strength · 45 min</span>
+                      <div class="lvl-bar"><i style="width:58%"></i></div>
+                    </div>
+                    <div class="lvl-card">
+                      <span class="lvl-tag">BADGE</span>
+                      <b>Early Riser unlocked</b>
+                      <span>5 workouts before 8 AM</span>
+                    </div>
+                    <div class="lvl-card">
+                      <b>Weekly progress</b>
+                      <span>XP, streaks &amp; recovery</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="p-action">
-              <a class="btn btn-dark" href="https://www.figma.com/design/mO1vJ9xxt9FOhRUIndXJFx/LVLUP-%E2%80%94-Official-App---Interactive-Prototype-V1.0" target="_blank" rel="noopener">View in Figma</a>
             </div>
           </article>
 
-          <!-- Project 3 -->
+          <!-- Project 3 — CRAVD -->
           <article class="project">
-            <div class="p-top">
-              <span class="p-num">— No. 03 —</span>
-              <span class="label">Mobile + Admin · 39 Screens</span>
-              <h3>CRAVD</h3>
-              <p class="p-desc">A food ordering app for every craving — 8 restaurants, 32 dishes, mood-based discovery, live order tracking, and a merchant + admin console.</p>
-            </div>
-            <div class="p-visual" aria-hidden="true">
-              <div class="phone">
-                <div class="notch"></div>
-                <div class="screen scr-crv">
-                  <div class="app">CRAVD.</div>
-                  <p class="sub">Good food · Good mood</p>
-                  <div class="crv-moods">
-                    <span class="crv-mood on">Comfort</span>
-                    <span class="crv-mood">Spicy</span>
-                    <span class="crv-mood">Fresh</span>
-                    <span class="crv-mood">Sweet</span>
-                  </div>
-                  <div class="crv-item">
-                    <span class="crv-price">₹249</span>
-                    <b>Butter Chicken Bowl</b>
-                    <span>Market Lane · 32 min</span>
-                  </div>
-                  <div class="crv-item">
-                    <b>Order on its way</b>
-                    <span>Paneer Tikka Wrap · Olive Park</span>
-                    <div class="crv-track"><i></i><i></i><i></i><i class="off"></i></div>
-                    <div class="crv-steps"><span>Ordered</span><span>Cooking</span><span>Picked up</span><span>Delivered</span></div>
-                  </div>
-                  <div class="crv-item">
-                    <b>8 restaurants near you</b>
-                    <span>32 dishes · Market Lane, Olive Park</span>
+            <div class="project-panel panel-crv">
+              <div class="p-copy">
+                <span class="p-num">— No. 03 —</span>
+                <span class="label">Food Ordering</span>
+                <h3>CRAVD</h3>
+                <p class="p-desc">A food ordering app for every craving — 8 restaurants, 32 dishes, mood-based discovery, live order tracking, and a merchant + admin console.</p>
+                <div class="p-meta">
+                  <span class="p-chip">39 Screens</span>
+                  <span class="p-chip">Mobile + Admin</span>
+                </div>
+                <div>
+                  <a class="btn btn-red" href="https://www.figma.com/design/nto6krY7AXJWZICcdcaCQv/CRAVD-%E2%80%94-Food-App-UI-UX-Design" target="_blank" rel="noopener">View in Figma</a>
+                </div>
+              </div>
+              <div class="p-stage" aria-hidden="true">
+                <span class="halo"></span>
+                <span class="halo h2"></span>
+                <div class="phone">
+                  <div class="notch"></div>
+                  <div class="screen scr-crv">
+                    <div class="app">CRAVD<i>.</i></div>
+                    <p class="sub">Good food · Good mood</p>
+                    <div class="crv-moods">
+                      <span class="crv-mood on">Comfort</span>
+                      <span class="crv-mood">Spicy</span>
+                      <span class="crv-mood">Fresh</span>
+                      <span class="crv-mood">Sweet</span>
+                    </div>
+                    <div class="crv-item">
+                      <span class="crv-price">₹249</span>
+                      <b>Butter Chicken Bowl</b>
+                      <span>Market Lane · 32 min</span>
+                    </div>
+                    <div class="crv-item">
+                      <b>Order on its way</b>
+                      <span>Paneer Tikka Wrap · Olive Park</span>
+                      <div class="crv-track"><i></i><i></i><i></i><i class="off"></i></div>
+                      <div class="crv-steps"><span>Ordered</span><span>Cooking</span><span>Picked up</span><span>Delivered</span></div>
+                    </div>
+                    <div class="crv-item">
+                      <b>8 restaurants near you</b>
+                      <span>32 dishes · Market Lane, Olive Park</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="p-action">
-              <a class="btn btn-dark" href="https://www.figma.com/design/nto6krY7AXJWZICcdcaCQv/CRAVD-%E2%80%94-Food-App-UI-UX-Design" target="_blank" rel="noopener">View in Figma</a>
             </div>
           </article>
         </div>
@@ -504,7 +648,7 @@
               <textarea id="fMsg" name="message" placeholder="What does your app do? Any timeline?"></textarea>
             </div>
             <div class="form-actions">
-              <button class="btn btn-dark" type="submit">Send via WhatsApp</button>
+              <button class="btn btn-gold" type="submit">Send via WhatsApp</button>
               <button class="btn btn-line" type="button" id="mailBtn">Send via Email</button>
             </div>
             <p class="form-note" id="formNote" role="status"></p>
@@ -515,7 +659,7 @@
 
     <footer>
       <div class="wrap">
-        <div class="foot-mark">Prince Kumar</div>
+        <div class="foot-mark">Prince Kumar <span>·</span> Design Atelier</div>
         <p class="foot-sub">UI/UX Portfolio · © 2026 · Vasai–Virar, India</p>
       </div>
     </footer>
