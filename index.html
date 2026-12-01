@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Prince Kumar — UI/UX designer. Portfolio of two complete mobile app designs: PropGrandeur Workforce and LVLUP, with full Figma files." />
+    <link rel="icon" href="data:," />
+    <title>Prince Kumar — UI/UX Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ivory: #faf7f0;
+        --ivory-deep: #f3ecdd;
+        --paper: #fffdf8;
+        --charcoal: #26241f;
+        --charcoal-2: #4c463c;
+        --muted: #847a68;
+        --gold: #b08d57;
+        --gold-soft: #c9ab7c;
+        --gold-pale: #e9dcc3;
+        --line: rgba(176, 141, 87, 0.32);
+        --line-soft: rgba(38, 36, 31, 0.1);
+        --shadow: 0 30px 60px rgba(84, 66, 38, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ivory: #171410;
+          --ivory-deep: #1e1a14;
+          --paper: #221e17;
+          --charcoal: #f2ecdd;
+          --charcoal-2: #d8cfba;
+          --muted: #a79a80;
+          --gold: #c9ab7c;
+          --gold-soft: #c9ab7c;
+          --gold-pale: #3a3222;
+          --line: rgba(201, 171, 124, 0.35);
+          --line-soft: rgba(242, 236, 221, 0.12);
+          --shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--charcoal);
+        font-family: "Manrope", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, p, ul, figure { margin: 0; }
+      ul { padding: 0; list-style: none; }
+      a { color: inherit; }
+      ::selection { background: var(--gold-pale); color: var(--charcoal); }
+      .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar { border-bottom: 1px solid var(--line-soft); }
+      .topbar-in {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        min-height: 68px;
+      }
+      .brand { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.4rem; text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; }
+      .brand i { color: var(--gold); font-style: italic; }
+      .top-links { display: flex; align-items: center; gap: 28px; }
+      .top-links a { text-decoration: none; font-size: 0.92rem; font-weight: 600; color: var(--charcoal-2); padding: 8px 2px; }
+      .top-links a:hover { color: var(--gold); }
+      .top-links a.cta { color: var(--gold); border-bottom: 1px solid var(--gold); padding-bottom: 3px; }
+      @media (max-width: 480px) { .top-links a:not(.cta) { display: none; } }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 84px 0 76px; }
+      .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+      .hero-place {
+        display: flex; align-items: center; gap: 12px;
+        font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+      }
+      .hero-place::after { content: ""; height: 1px; width: 56px; background: var(--line); }
+      .hero h1 {
+        font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+        font-size: clamp(3rem, 6.4vw, 4.6rem); line-height: 1.02; letter-spacing: 0;
+        margin: 22px 0 20px;
+      }
+      .hero h1 em { font-style: italic; color: var(--gold); }
+      .hero-line { font-size: 1.12rem; color: var(--charcoal-2); max-width: 26rem; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 50px; padding: 12px 28px; border-radius: 999px;
+        font-weight: 600; font-size: 0.97rem; text-decoration: none;
+        border: 1px solid var(--charcoal); transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .btn-dark { background: var(--charcoal); color: var(--ivory); }
+      .btn-dark:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+      .btn-line { background: transparent; color: var(--charcoal); border-color: var(--line); }
+      .btn-line:hover { border-color: var(--gold); color: var(--gold); }
+      @media (max-width: 920px) {
+        .hero { padding: 56px 0 60px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      }
+
+      /* ---------- Phone artwork ---------- */
+      .hero-visual { position: relative; height: 540px; }
+      .phone {
+        position: absolute; width: 248px; border-radius: 40px; padding: 10px;
+        background: #211e19; box-shadow: var(--shadow);
+      }
+      .phone .screen { border-radius: 31px; overflow: hidden; height: 496px; position: relative; }
+      .phone .notch {
+        position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+        width: 78px; height: 19px; border-radius: 999px; background: #211e19; z-index: 3;
+      }
+      .ph-back { right: 2px; top: 0; transform: rotate(4deg); }
+      .ph-front { left: 2px; top: 42px; transform: rotate(-3.5deg); z-index: 2; }
+      @media (max-width: 920px) { .hero-visual { max-width: 500px; margin: 0 auto; width: 100%; } }
+      @media (max-width: 520px) {
+        .hero-visual { height: 424px; }
+        .phone { width: 196px; }
+        .phone .screen { height: 396px; }
+      }
+      @media (max-width: 380px) {
+        .hero-visual { height: 384px; }
+        .phone { width: 176px; }
+        .phone .screen { height: 356px; }
+      }
+
+      /* PropGrandeur screen — ivory & charcoal */
+      .scr-pg { background: #f7f2e7; color: #26241f; padding: 44px 16px 16px; font-size: 11px; }
+      .scr-pg .app { font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; font-weight: 600; }
+      .scr-pg .app i { color: #b08d57; font-style: italic; }
+      .scr-pg .sub { color: #847a68; font-size: 10px; margin: 1px 0 14px; }
+      .pg-item { background: #fffdf8; border: 1px solid rgba(38,36,31,.08); border-radius: 12px; padding: 12px 13px; margin-bottom: 10px; }
+      .pg-item b { display: block; font-size: 12px; font-weight: 700; }
+      .pg-item span { color: #847a68; font-size: 10px; }
+      .pg-item .gold-dot { float: right; width: 8px; height: 8px; border-radius: 50%; background: #b08d57; margin-top: 4px; }
+      .pg-rule { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 11px; color: #4c463c; }
+      .pg-tick { width: 16px; height: 16px; border-radius: 50%; background: #b08d57; color: #fff; font-size: 9px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+      .pg-tick.open { background: #ddd2ba; }
+
+      /* LVLUP screen — charcoal & champagne */
+      .scr-lvl { background: #201d18; color: #f2ecdd; padding: 44px 16px 16px; font-size: 11px; }
+      .scr-lvl .row { display: flex; align-items: center; justify-content: space-between; }
+      .scr-lvl .app { font-weight: 800; letter-spacing: 0.14em; font-size: 13px; }
+      .scr-lvl .app i { color: #c9ab7c; font-style: normal; }
+      .lvl-lvl { border: 1px solid rgba(201,171,124,.55); color: #c9ab7c; border-radius: 999px; padding: 3px 9px; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; }
+      .lvl-card { background: #2a261e; border-radius: 14px; padding: 13px 14px; margin-top: 12px; }
+      .lvl-card b { display: block; font-size: 12px; }
+      .lvl-card span { color: #a79a80; font-size: 10px; }
+      .lvl-bar { height: 5px; border-radius: 99px; background: rgba(242,236,221,.14); margin-top: 9px; overflow: hidden; }
+      .lvl-bar i { display: block; height: 100%; background: #c9ab7c; border-radius: 99px; }
+      .lvl-tag { float: right; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; color: #c9ab7c; border: 1px solid rgba(201,171,124,.45); padding: 2px 7px; border-radius: 99px; }
+      .lvl-dots { display: flex; gap: 5px; margin-top: 10px; }
+      .lvl-dots i { flex: 1; height: 6px; border-radius: 99px; background: #c9ab7c; }
+      .lvl-dots i.off { background: rgba(242,236,221,.15); }
+
+      /* ---------- Work ---------- */
+      .work { padding: 30px 0 10px; }
+      .work-head { display: flex; align-items: baseline; gap: 20px; margin-bottom: 8px; }
+      .work-head h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(2rem, 4vw, 2.7rem); }
+      .work-head .rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
+      .work-head span { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+
+      .project { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 64px 0; }
+      .project + .project { border-top: 1px solid var(--line-soft); }
+      .project.flip .p-visual { order: 2; }
+      @media (max-width: 920px) {
+        .project { grid-template-columns: 1fr; gap: 34px; padding: 48px 0; }
+        .project.flip .p-visual { order: 1; }
+      }
+      .p-visual {
+        background: linear-gradient(150deg, var(--ivory-deep), var(--gold-pale));
+        border: 1px solid var(--line-soft); border-radius: 26px;
+        min-height: 480px; display: flex; align-items: center; justify-content: center; padding: 36px 20px;
+      }
+      .p-visual .phone { position: relative; transform: rotate(-2.5deg); width: 224px; flex: none; }
+      .p-visual .phone .screen { height: 448px; }
+      @media (max-width: 520px) {
+        .p-visual { min-height: 420px; }
+        .p-visual .phone { width: 198px; }
+        .p-visual .phone .screen { height: 396px; }
+      }
+      .p-num { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; color: var(--gold); }
+      .p-info h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(2.1rem, 4vw, 2.9rem); line-height: 1.05; margin: 10px 0 14px; }
+      .p-desc { color: var(--charcoal-2); font-size: 1.05rem; max-width: 26rem; }
+      .p-meta { margin: 22px 0 28px; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+      .p-meta::before { content: ""; width: 30px; height: 1px; background: var(--gold); }
+
+      /* ---------- Contact ---------- */
+      .contact { padding: 90px 0 100px; border-top: 1px solid var(--line-soft); margin-top: 40px; }
+      .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+      @media (max-width: 920px) { .contact-grid { grid-template-columns: 1fr; gap: 40px; } .contact { padding: 64px 0 72px; } }
+      .contact h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.05; }
+      .contact h2 em { font-style: italic; color: var(--gold); }
+      .contact-note { color: var(--charcoal-2); margin: 16px 0 30px; max-width: 24rem; }
+      .c-links { border-top: 1px solid var(--line-soft); }
+      .c-link {
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 17px 2px; border-bottom: 1px solid var(--line-soft); text-decoration: none; min-height: 60px;
+      }
+      .c-link b { font-size: 1rem; }
+      .c-link small { display: block; color: var(--muted); font-weight: 600; font-size: 0.83rem; }
+      .c-link .arr { color: var(--gold); font-size: 1.2rem; transition: transform 0.2s ease; }
+      .c-link:hover .arr { transform: translateX(4px); }
+      .c-link:hover b { color: var(--gold); }
+
+      form.brief { background: var(--paper); border: 1px solid var(--line-soft); border-radius: 20px; padding: 30px; box-shadow: var(--shadow); }
+      form.brief h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.55rem; font-weight: 600; margin-bottom: 4px; }
+      form.brief > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+      .field input, .field select, .field textarea {
+        width: 100%; border: 1px solid var(--line-soft); border-radius: 10px; background: var(--ivory);
+        color: var(--charcoal); font: inherit; font-size: 0.97rem; padding: 11px 13px; min-height: 46px;
+      }
+      .field textarea { min-height: 92px; resize: vertical; }
+      .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+      .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+      .form-actions .btn { min-height: 46px; padding: 10px 22px; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.94rem; }
+      .form-note { font-size: 0.83rem; color: var(--muted); margin-top: 12px; min-height: 1.2em; }
+
+      footer { border-top: 1px solid var(--line-soft); padding: 26px 0 34px; }
+      .foot { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+      .foot .serif { font-size: 1.05rem; color: var(--charcoal-2); }
+      .foot .serif i { color: var(--gold); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .c-link:hover .arr { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top">Prince <i>Kumar</i></a>
+        <nav class="top-links" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a class="cta" href="#contact">Start a project</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="hero-place">UI/UX Designer · Vasai–Virar, India</span>
+            <h1>Apps, designed <em>beautifully</em> — end to end.</h1>
+            <p class="hero-line">I'm Prince Kumar. I design complete mobile apps — every screen, one consistent system, ready to build.</p>
+            <div class="hero-actions">
+              <a class="btn btn-dark" href="#work">View my work</a>
+              <a class="btn btn-line" href="https://wa.me/917758841245?text=Hi%20Prince%2C%20I%20saw%20your%20UI%2FUX%20portfolio%20and%20I%27d%20like%20to%20discuss%20an%20app%20design%20project." target="_blank" rel="noopener">WhatsApp me</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="phone ph-back">
+              <div class="notch"></div>
+              <div class="screen scr-lvl">
+                <div class="row">
+                  <span class="app">LVL<i>UP</i></span>
+                  <span class="lvl-lvl">LEVEL 7</span>
+                </div>
+                <div class="lvl-card">
+                  <b>1,440 XP</b>
+                  <span>560 XP to Level 8</span>
+                  <div class="lvl-bar"><i style="width:72%"></i></div>
+                </div>
+                <div class="lvl-card">
+                  <span class="lvl-tag">+25 XP</span>
+                  <b>Power Strength</b>
+                  <span>45 min · Upper body</span>
+                </div>
+                <div class="lvl-card">
+                  <b>7-day streak</b>
+                  <span>Keep the chain alive</span>
+                  <div class="lvl-dots"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone ph-front">
+              <div class="notch"></div>
+              <div class="screen scr-pg">
+                <div class="app">Prop<i>Grandeur</i></div>
+                <p class="sub">Workforce · Team dashboard</p>
+                <div class="pg-item">
+                  <span class="gold-dot"></span>
+                  <b>Site visit — Andheri West</b>
+                  <span>Field team · 11:30 AM</span>
+                </div>
+                <div class="pg-item">
+                  <b>Today's checklist</b>
+                  <div class="pg-rule"><span class="pg-tick">✓</span> Attendance marked</div>
+                  <div class="pg-rule"><span class="pg-tick">✓</span> Leads follow-up done</div>
+                  <div class="pg-rule"><span class="pg-tick open">·</span> Site report pending</div>
+                </div>
+                <div class="pg-item">
+                  <b>Team present — 18 / 20</b>
+                  <span>Across 3 project sites</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ WORK ============ -->
+      <section class="work" id="work">
+        <div class="wrap">
+          <div class="work-head">
+            <h2>Selected work</h2>
+            <span class="rule" aria-hidden="true"></span>
+            <span>2026</span>
+          </div>
+
+          <!-- Project 1 -->
+          <article class="project">
+            <div class="p-visual" aria-hidden="true">
+              <div class="phone">
+                <div class="notch"></div>
+                <div class="screen scr-pg">
+                  <div class="app">Prop<i>Grandeur</i></div>
+                  <p class="sub">Workforce · UI/UX Design v3</p>
+                  <div class="pg-item">
+                    <span class="gold-dot"></span>
+                    <b>Site visit — Bandra West</b>
+                    <span>Client walkthrough · 4:00 PM</span>
+                  </div>
+                  <div class="pg-item">
+                    <b>Team tasks</b>
+                    <div class="pg-rule"><span class="pg-tick">✓</span> Morning attendance</div>
+                    <div class="pg-rule"><span class="pg-tick">✓</span> Lead allocation</div>
+                    <div class="pg-rule"><span class="pg-tick open">·</span> Daily report</div>
+                  </div>
+                  <div class="pg-item">
+                    <b>Weekly target — on track</b>
+                    <span>Site visits &amp; follow-ups</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-info">
+              <span class="p-num">01</span>
+              <h3>PropGrandeur Workforce</h3>
+              <p class="p-desc">A workforce app for real-estate field teams — site visits, attendance and daily reports, with a matching admin console.</p>
+              <p class="p-meta">69 screens · Mobile + Admin</p>
+              <a class="btn btn-dark" href="https://www.figma.com/design/A2gXtQTl1IElpp5qBcvDaj/PropGrandeur-Workforce-%E2%80%94-UI-UX-Design-v3?node-id=1-3&amp;p=f&amp;t=cK3tfOKfo33lQJqs-0&amp;fbclid=PARlRTSAV75iJleHRuA2FlbQIxMABwZG9mAmZkaWQWUTQ9HzgXr9al5F6w1qXbbFzqS9afk3NydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp2iwQJFojaHL4n28GWYaoUcKOwgxgARdzRf7jAyfw8K8iTw9HGpTumTGMRT0_aem_JSR0fG26_Iy9MRbxS2VrCQ" target="_blank" rel="noopener">View in Figma ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project flip">
+            <div class="p-visual" aria-hidden="true">
+              <div class="phone">
+                <div class="notch"></div>
+                <div class="screen scr-lvl">
+                  <div class="row">
+                    <span class="app">LVL<i>UP</i></span>
+                    <span class="lvl-lvl">LEVEL 7</span>
+                  </div>
+                  <div class="lvl-card">
+                    <b>Today's session</b>
+                    <span>Strength · 45 min</span>
+                    <div class="lvl-bar"><i style="width:58%"></i></div>
+                  </div>
+                  <div class="lvl-card">
+                    <span class="lvl-tag">BADGE</span>
+                    <b>Early Riser unlocked</b>
+                    <span>5 workouts before 8 AM</span>
+                  </div>
+                  <div class="lvl-card">
+                    <b>Weekly progress</b>
+                    <span>XP, streaks &amp; recovery</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="p-info">
+              <span class="p-num">02</span>
+              <h3>LVLUP</h3>
+              <p class="p-desc">A fitness app designed like a game — workouts earn XP, quests keep streaks alive, and recovery matters as much as training.</p>
+              <p class="p-meta">112 screens · Mobile + Admin</p>
+              <a class="btn btn-dark" href="https://www.figma.com/design/mO1vJ9xxt9FOhRUIndXJFx/LVLUP-%E2%80%94-Official-App---Interactive-Prototype-V1.0?node-id=2-2&amp;t=hLpfcmU1t4ygGBrq-1" target="_blank" rel="noopener">View in Figma ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="contact" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2>Let's design <em>your app.</em></h2>
+            <p class="contact-note">Tell me what you're building — I reply on WhatsApp and email.</p>
+            <div class="c-links">
+              <a class="c-link" href="https://wa.me/917758841245?text=Hi%20Prince%2C%20I%20saw%20your%20UI%2FUX%20portfolio%20and%20I%27d%20like%20to%20discuss%20an%20app%20design%20project." target="_blank" rel="noopener">
+                <span><b>WhatsApp</b><small>+91 77588 41245</small></span><span class="arr">→</span>
+              </a>
+              <a class="c-link" href="mailto:Princee090800@gmail.com?subject=App%20design%20project%20enquiry">
+                <span><b>Email</b><small>Princee090800@gmail.com</small></span><span class="arr">→</span>
+              </a>
+              <a class="c-link" href="https://www.instagram.com/arcturia.studio" target="_blank" rel="noopener">
+                <span><b>Instagram</b><small>@arcturia.studio</small></span><span class="arr">→</span>
+              </a>
+            </div>
+          </div>
+          <form class="brief" id="briefForm" novalidate>
+            <h3>Project brief</h3>
+            <p>Fill this in — it opens WhatsApp or email with your brief ready to send.</p>
+            <div class="field">
+              <label for="fName">Your name</label>
+              <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Rohan Sharma" />
+            </div>
+            <div class="field">
+              <label for="fType">What do you need designed?</label>
+              <select id="fType" name="type">
+                <option>Mobile app (complete design)</option>
+                <option>Mobile app (a few screens)</option>
+                <option>Admin dashboard / web console</option>
+                <option>Redesign of an existing app</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fMsg">About your project</label>
+              <textarea id="fMsg" name="message" placeholder="What does your app do? Any timeline?"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-dark" type="submit">Send via WhatsApp</button>
+              <button class="btn btn-line" type="button" id="mailBtn">Send via Email</button>
+            </div>
+            <p class="form-note" id="formNote" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span class="serif">Prince <i>Kumar</i> — UI/UX Portfolio</span>
+        <span>© 2026 · Vasai–Virar, India</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Brief form -> WhatsApp / Email compose (nothing is sent or stored by this page)
+        var form = document.getElementById("briefForm");
+        var note = document.getElementById("formNote");
+        function briefText() {
+          var name = document.getElementById("fName").value.trim();
+          var type = document.getElementById("fType").value;
+          var msg = document.getElementById("fMsg").value.trim();
+          var lines = ["Hi Prince, I saw your UI/UX portfolio and I'd like to discuss a project."];
+          if (name) lines.push("Name: " + name);
+          lines.push("I need designed: " + type);
+          if (msg) lines.push("About my project: " + msg);
+          return lines.join("\n");
+        }
+        function valid() {
+          var name = document.getElementById("fName").value.trim();
+          var msg = document.getElementById("fMsg").value.trim();
+          if (!name || !msg) {
+            note.textContent = "Please add your name and a line about your project first.";
+            return false;
+          }
+          return true;
+        }
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (!valid()) return;
+          note.textContent = "Opening WhatsApp with your brief ready to send…";
+          window.open("https://wa.me/917758841245?text=" + encodeURIComponent(briefText()), "_blank", "noopener");
+        });
+        document.getElementById("mailBtn").addEventListener("click", function () {
+          if (!valid()) return;
+          note.textContent = "Opening your email app with the brief ready to send…";
+          window.location.href = "mailto:Princee090800@gmail.com?subject=" +
+            encodeURIComponent("App design project enquiry — " + document.getElementById("fName").value.trim()) +
+            "&body=" + encodeURIComponent(briefText());
+        });
+      })();
+    </script>
+  </body>
+</html>
